@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>persistent_voxel_cloud</name>
+  <version>1.0.0</version>
+  <description>Persistent voxel sampling of registered point clouds for visualization.</description>
+  <maintainer email="maintainer@example.com">Maintainer</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roscpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_srvs</depend>
+  <exec_depend>rviz</exec_depend>
+</package>

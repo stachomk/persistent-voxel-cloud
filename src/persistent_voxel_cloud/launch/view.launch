@@ -1,0 +1,17 @@
+<launch>
+  <arg name="input" default="/pointlio/cloud_registered"/>
+  <arg name="output" default="/pointlio/voxel_cloud"/>
+  <arg name="voxel_size" default="0.2"/>
+  <arg name="publish_rate" default="1.0"/>
+
+  <include file="$(find persistent_voxel_cloud)/launch/voxel_cloud.launch">
+    <arg name="input" value="$(arg input)"/>
+    <arg name="output" value="$(arg output)"/>
+    <arg name="voxel_size" value="$(arg voxel_size)"/>
+    <arg name="publish_rate" value="$(arg publish_rate)"/>
+  </include>
+  <node pkg="rviz" type="rviz" name="voxel_rviz"
+        args="-d $(find persistent_voxel_cloud)/rviz/voxel_cloud.rviz" output="screen">
+    <remap from="/pointlio/voxel_cloud" to="$(arg output)"/>
+  </node>
+</launch>

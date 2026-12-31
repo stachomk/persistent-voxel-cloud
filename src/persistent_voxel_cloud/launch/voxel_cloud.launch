@@ -1,0 +1,12 @@
+<launch>
+  <arg name="input" default="/pointlio/cloud_registered"/>
+  <arg name="output" default="/pointlio/voxel_cloud"/>
+  <arg name="voxel_size" default="0.2"/>
+  <arg name="publish_rate" default="1.0"/>
+  <node pkg="persistent_voxel_cloud" type="voxel_cloud_node" name="persistent_voxel_cloud" output="screen">
+    <param name="voxel_size" value="$(arg voxel_size)"/>
+    <param name="publish_rate" value="$(arg publish_rate)"/>
+    <remap from="input" to="$(arg input)"/>
+    <remap from="output" to="$(arg output)"/>
+  </node>
+</launch>
